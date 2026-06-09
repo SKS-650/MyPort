@@ -1,0 +1,68 @@
+import type { GalleryItem } from '@/types';
+
+export const galleryItems: GalleryItem[] = [
+  {
+    id: '1',
+    title: 'HackTech 2023 — Winning Moment',
+    description: 'Team celebration after winning first place at HackTech Nepal 2023',
+    image: '/images/gallery/hacktech-win.jpg',
+    category: 'hackathon',
+    date: '2023-10',
+  },
+  {
+    id: '2',
+    title: 'National AI Competition Podium',
+    description: 'Receiving the 1st place trophy at the National AI Competition',
+    image: '/images/gallery/ai-competition-podium.jpg',
+    category: 'competition',
+    date: '2024-02',
+  },
+  {
+    id: '3',
+    title: 'IEEE IoT Workshop',
+    description: 'Presenting smart traffic system demo at IEEE workshop',
+    image: '/images/gallery/ieee-workshop.jpg',
+    category: 'event',
+    date: '2023-08',
+  },
+  {
+    id: '4',
+    title: 'Research Team Photo',
+    description: 'AI Research Club team at Pokhara University',
+    image: '/images/gallery/research-team.jpg',
+    category: 'team',
+    date: '2023-12',
+  },
+  {
+    id: '5',
+    title: 'TensorFlow Certificate',
+    description: 'Receiving TensorFlow Developer Certificate from Google',
+    image: '/images/gallery/tensorflow-cert.jpg',
+    category: 'certification',
+    date: '2024-01',
+  },
+  {
+    id: '6',
+    title: 'Hackathon Team Building',
+    description: 'Brainstorming session during HackTech 2023',
+    image: '/images/gallery/hackathon-team.jpg',
+    category: 'hackathon',
+    date: '2023-10',
+  },
+  {
+    id: '7',
+    title: 'IoT Innovation Challenge',
+    description: 'Presenting the Smart Home Automation system',
+    image: '/images/gallery/iot-challenge.jpg',
+    category: 'competition',
+    date: '2023-07',
+  },
+  {
+    id: '8',
+    title: 'Engineering Department Gathering',
+    description: 'Annual Computer Engineering department gathering',
+    image: '/images/gallery/dept-gathering.jpg',
+    category: 'event',
+    date: '2023-11',
+  },
+];

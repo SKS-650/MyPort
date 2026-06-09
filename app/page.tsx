@@ -1,65 +1,59 @@
-import Image from "next/image";
+import Navbar from '@/components/navbar/Navbar';
+import Hero from '@/components/hero/Hero';
+import About from '@/components/about/About';
+import Skills from '@/components/skills/Skills';
+import Projects from '@/components/projects/Projects';
+import Achievements from '@/components/achievements/Achievements';
+import Certifications from '@/components/certifications/Certifications';
+import CareerTimeline from '@/components/timeline/CareerTimeline';
+import GithubStats from '@/components/github/GithubStats';
+import VisitorAnalytics from '@/components/analytics/VisitorAnalytics';
+import Contact from '@/components/contact/Contact';
+import Footer from '@/components/footer/Footer';
+import { getGitHubRepos, getGitHubStats } from '@/lib/github';
+import dynamic from 'next/dynamic';
 
-export default function Home() {
+const PortfolioAssistant = dynamic(() => import('@/components/ai/PortfolioAssistant'), { ssr: false, loading: () => null });
+const DeveloperTerminal = dynamic(() => import('@/components/terminal/DeveloperTerminal'), { ssr: false, loading: () => null });
+const PersonalDashboard = dynamic(() => import('@/components/dashboard/PersonalDashboard'), { ssr: false, loading: () => null });
+const AIShowcase = dynamic(() => import('@/components/showcase/AIShowcase'), { ssr: false, loading: () => null });
+const CareerRoadmap = dynamic(() => import('@/components/roadmap/CareerRoadmap'), { ssr: false, loading: () => null });
+
+export default async function Home() {
+  // Fetch GitHub data server-side with graceful fallback
+  const [repos, stats] = await Promise.all([
+    getGitHubRepos().catch(() => []),
+    getGitHubStats().catch(() => ({
+      totalStars: 0, totalForks: 0, totalRepos: 0,
+      followers: 0, following: 0, languages: {},
+    })),
+  ]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+
+        {/* Stage 3: premium SaaS surfaces */}
+        <PortfolioAssistant />
+        <DeveloperTerminal />
+        <PersonalDashboard githubStats={stats} />
+        <AIShowcase />
+        <CareerRoadmap />
+
+        {/* Stage 1/2: existing portfolio functionality */}
+        <About />
+        <Skills />
+        <Projects />
+        <Achievements />
+        <Certifications />
+        <GithubStats repos={repos} stats={stats} />
+        <VisitorAnalytics />
+        <CareerTimeline />
+        <Contact />
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }
